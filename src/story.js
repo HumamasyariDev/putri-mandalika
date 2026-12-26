@@ -5,7 +5,7 @@ mem.lang=mem.lang||((navigator.language||'').startsWith('id')?'id':'en');mem.oat
 const L=p=>Array.isArray(p)?p[mem.lang=='id'?1:0]:p,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
 const show=(id,v=1)=>$(id).classList.toggle('on',!!v),tall=()=>innerWidth<innerHeight*.95;
 let ac,snd=null,score='menu',clock=0;CINE.on=true;
-function audio(){if(ac){if(ac.state!='running'&&!document.hidden)ac.resume();return}try{ac=new AudioContext();snd=new Sound(ac,true);voice.bus();level();snd.theme(score,1.500)}catch{ac=null;snd=null}}
+function audio(){if(ac){if(ac.state!='running'&&!document.hidden)ac.resume();return}try{ac=new AudioContext();snd=new Sound(ac,true);voice.bus();level();snd.theme(score,.4)}catch{ac=null;snd=null}}
 const level=()=>{if(snd){const t=ac.currentTime;snd.out.gain.setTargetAtTime(mem.vol?1:0,t,.08);snd.musV.gain.value=.95;snd.sfxV.gain.value=.75}};
 /* --- narration: one recorded file per shot and language. VO = {id:{shot:[base64 mp3,seconds]},en:{...}} is filled in by the build; empty means text only --- */
 const voice={src:null,i:-1,lang:'',off:0,t0:0,on:false,cache:{},clip:i=>mem.narr===false?null:VO[mem.lang]?.[i],
@@ -157,4 +157,4 @@ $('cap').addEventListener('change',e=>{const i=+e.target.id.slice(1);audio();mem
 on_('full',()=>{const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch?.(()=>{})}catch{}});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button,input')&&(e.key==' '||e.key=='Enter'))return;if($('menu').classList.contains('on')){if(e.key=='Escape')show('menu',0);return}if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();audio();shot.home?begin(1):shot.end||forward()}else if(['ArrowLeft','PageUp'].includes(e.key)){audio();if(at)go(at-1)}else if(e.key=='Escape')show('menu')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ac)ac.suspend()}else{if(ac)ac.resume();last=performance.now();if(!raf)raf=requestAnimationFrame(frame)}});
-addEventListener('resize',resize);setQuality(touch?1:2);enter(0);prepare();$('load').remove();raf=requestAnimationFrame(frame);
+addEventListener('resize',resize);setQuality(touch?1:2);enter(0);prepare();door({files:[...(mem.narr===false?[]:Object.values(VO[mem.lang]||{})).map(v=>[v[0],v[1]*7]),...SOUNDS],enough:16,words:()=>L([['Preparing the story','Enter','Sound starts as you enter'],['Menyiapkan cerita','Masuk','Suara menyala begitu kamu masuk']]),quiet:()=>!mem.vol,wake:audio,open(){born=clock;fx('chapter');nextTag=clock+1.200}});raf=requestAnimationFrame(frame);
