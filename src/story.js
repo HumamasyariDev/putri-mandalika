@@ -109,7 +109,7 @@ const vec=new T.Vector3(),spot=(x,y,z)=>{vec.set(x,y,z).project(cam);return[(vec
 
 /* small life around the island */
 const birdK=lazy(k=>{for(const s of[-1,1])k.grid((u,v)=>[s*u*.9,.28*u*(1-u*.4),(v-.5)*.34*(1-u*.8)+u*.12],4,1,{c:u=>u>.6?'#5a4a62':'#fff3e2'});k.ball(.12,{s:[.7,.6,2],c:'#fff3e2',n:8,m:5})}),flock=Array.from({length:7},()=>{const m=mesh(birdK);scene.add(m);noShadow.push(m);return m}),sparks=Array.from({length:26},(_,i)=>{const g={x:0,y:-9,z:0,c:rgb('#d8ff8a'),s:.13,a:0};glows.push(g);return g});
-let birdT=3,last=0,slow=0,raf=0,paused=false;
+let birdT=3,last=0,raf=0,paused=false;
 function frame(ms){raf=0;if(!document.hidden)raf=requestAnimationFrame(frame);if(ms-last<9.5&&ms>last)return;const real=(ms-last)/1000||.016;last=ms;const dt=min(.05,max(.001,real));clock+=dt;U.uT.value=calm?clock*.4:clock;const s=shot;
  for(const c of[...chars])c.tick(dt);for(const f of[...ticks])f(dt);light(dt);
  /* camera: a slow move through the shot, with room left for the words */
@@ -127,7 +127,7 @@ function frame(ms){raf=0;if(!document.hidden)raf=requestAnimationFrame(frame);if
  const a0=chapterStart(s.c),n=SHOTS.filter(q=>q.c==s.c).length,prog=(at-a0+(s.end?1:need?0:s.oath?0:run))/n;[...$('segs').children].forEach((g,i)=>g.firstChild.style.transform=`scaleX(${i+1<s.c?1:i+1==s.c?prog:0})`);
  if(snd&&ac.state=='running'){snd.heat=s.sea?cl(s.prog*.7):s.mu=='race'?.3:0;snd.setDuck(voice.on?.42:s.card?.75:1);snd.tick();const near=max(0,H(l[0],l[2]));const lit_=dark<.4,sh=near<1.1;snd.nature({sea:s.sea?.13:s.home?.12:lerp(.17,.02,cl(near/2)),wind:s.rain||sh?0:.022,rain:s.rain?.045:0,howl:s.rain?.2:0,cricket:!s.rain&&!lit_?(near>1?.04:.012):0,bird:lit_&&!sh&&!s.rain?.15:0,gull:lit_&&sh&&!s.end?.12:0,jungle:lit_&&s.c==6&&!sh?.05:0,under:s.sea?.16:0,fire:hypot(l[0],l[2]+6)<4?.13:0});birdT=9}
  render(l[0],max(l[1]-1,0),l[2]);
- slow=real>.03&&real<.4?slow+1:max(0,slow-.5);if(slow>50&&quality>0){slow=0;setQuality(quality-1);grassM.visible=quality>0}}
+ pace(real,true);grassM.geometry.setDrawRange?.(0,quality>0?Infinity:grassM.geometry.attributes.position.count*.55|0)}
 
 /* --- touch, keys, buttons --- */
 function rub(e){if(!shot||!shot.touchSea||shot.did&&shot.prog>2.300)return;const r=[e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2];vec.set(r[0],r[1],.5).unproject(cam);const o=cam.position,k=(.05-o.y)/(vec.y-o.y);if(k<0)return;const x=o.x+(vec.x-o.x)*k,z=o.z+(vec.z-o.z)*k;if(H(x,z)>-.05||rub.t>clock-.04)return;rub.t=clock;shot.prog=shot.touchSea(x,z);if(shot.prog>=1)finish()}rub.t=0;
@@ -140,4 +140,4 @@ $('cap').addEventListener('change',e=>{const i=+e.target.id.slice(1);audio();mem
 on_('full',()=>{const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch?.(()=>{})}catch{}});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button,input')&&(e.key==' '||e.key=='Enter'))return;if($('menu').classList.contains('on')){if(e.key=='Escape')show('menu',0);return}if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();audio();shot.home?go(1):shot.end||forward()}else if(['ArrowLeft','PageUp'].includes(e.key)){audio();if(at)go(at-1)}else if(e.key=='Escape')show('menu')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ac)ac.suspend()}else{if(ac)ac.resume();last=performance.now();if(!raf)raf=requestAnimationFrame(frame)}});
-addEventListener('resize',resize);setQuality(touch?1:2);grassM.visible=quality>0;enter(0);$('load').remove();raf=requestAnimationFrame(frame);
+addEventListener('resize',resize);setQuality(touch?1:2);enter(0);$('load').remove();raf=requestAnimationFrame(frame);
