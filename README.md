@@ -8,7 +8,9 @@ Dibuat untuk tugas mahasiswa Universitas 17 Agustus 1945 Surabaya, 2026.
 - `game.html` — versi permainan bebas jelajah dari dunia yang sama.
 
 Dibangun dengan [three.js](https://threejs.org/), tanpa pustaka 3D lain. Semua model, musik, dan
-efek suara dibuat lewat kode (prosedural), tidak mengambil aset dari pihak lain.
+sebagian efek suara dibuat lewat kode (prosedural). Suara alam di `sound/` (guntur, hujan, ombak,
+angin, burung, jangkrik, dan lainnya) adalah rekaman dari koleksi terbuka
+[Moodist](https://github.com/remvze/moodist), berlisensi CC0 dan Pixabay Content License.
 
 ## Menjalankan secara lokal
 

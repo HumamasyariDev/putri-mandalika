@@ -20,14 +20,14 @@ def narration_table():
             vo[lang][i] = [f'voice/{lang}/s{i:02}.mp3', round(dur, 2)]
     return vo
 
-def build(template, sources, out, vo=None):
+def build(template, sources, out, theme, vo=None):
     code = '\n'.join(R(f'src/{f}') for f in sources)
-    html = R(f'templates/{template}').replace('/*CODE*/', code)
+    html = R(f'templates/{template}').replace('/*THEME*/', R(f'templates/{theme}')).replace('/*CODE*/', code)
     if vo is not None:
         html = html.replace('/*VO*/{id:{},en:{}}/*END*/', json.dumps(vo))
     open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(html)
 
 vo = narration_table()
-build('page.html', ['engine.js', 'world.js', 'audio.js', 'game.js'], 'game.html')
-build('story.html', ['engine.js', 'world.js', 'audio.js', 'story.js'], 'index.html', vo)
+build('page.html', ['engine.js', 'world.js', 'audio.js', 'game.js'], 'game.html', 'theme_game.css')
+build('story.html', ['engine.js', 'world.js', 'audio.js', 'story.js'], 'index.html', 'theme_story.css', vo)
 print('built index.html and game.html; narration lines:', {k: len(v) for k, v in vo.items()})
